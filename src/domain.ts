@@ -486,12 +486,15 @@ export const recordHook = async (repo: Repo, raw: Record<string, unknown>) => {
   }
   if (/pretooluse|posttooluse|tool/i.test(eventName)) {
     const result = recordTool(repo, String(raw.tool_name ?? raw.tool ?? raw.name ?? "unknown"), payload, { sessionId: currentSession, turnId })
-    return { kind: "tool", ...result }
+    const capture = /posttooluse/i.test(eventName)
+      ? await captureWorkspace(repo, { sessionId: currentSession, turnId })
+      : null
+    return { kind: "tool", ...result, capture }
   }
   if (/stop|agentend|response/i.test(eventName)) {
     const response = raw.response ?? raw.last_message ?? raw.message
-    if (response) recordResponse(repo, String(response), { sessionId: currentSession, turnId })
     const capture = await captureWorkspace(repo, { sessionId: currentSession, turnId })
+    if (response) recordResponse(repo, String(response), { sessionId: currentSession, turnId })
     return { kind: "turn.completed", sessionId: currentSession, capture }
   }
   if (/sessionend|shutdown/i.test(eventName)) {

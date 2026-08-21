@@ -13,6 +13,7 @@ import {
   openRepository,
   recordPrompt,
   recordResponse,
+  recordHook,
   restoreCheckpoint,
 } from "../src/domain"
 import type { Repo } from "../src/domain"
@@ -61,5 +62,17 @@ describe("Javelin repository", () => {
     const second = await captureWorkspace(repo)
     expect(first.checkpointId).toBeString()
     expect(second.checkpointId).toBeNull()
+  })
+
+  test("Codex hook sequence links file changes before final response", async () => {
+    const { root, repo } = await makeRepo()
+    await recordHook(repo, { hook_event_name: "SessionStart", session_id: "codex-session" })
+    await recordHook(repo, { hook_event_name: "UserPromptSubmit", session_id: "codex-session", prompt: "Create note" })
+    await writeFile(join(root, "note.txt"), "captured\n")
+    await recordHook(repo, { hook_event_name: "PostToolUse", session_id: "codex-session", tool_name: "write_file" })
+    await recordHook(repo, { hook_event_name: "Stop", session_id: "codex-session", response: "Done" })
+    const timeline = listTimeline(repo).reverse()
+    expect(timeline.map(event => event.kind)).toContain("file.created")
+    expect(timeline.findIndex(event => event.kind === "file.created")).toBeLessThan(timeline.findIndex(event => event.kind === "response"))
   })
 })
