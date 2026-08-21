@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0e14" />
+    <title>Javelin · repository timeline</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#timeline">Skip to timeline</a>
+    <main id="main-content" class="shell">
+      <header class="topbar">
+        <div class="brand"><span class="mark">JV</span><span>Javelin</span><small>local repo</small></div>
+        <div class="top-actions"><span id="repo-path" class="muted">Loading repository…</span><button id="refresh" class="button ghost">Refresh</button><button id="capture" class="button primary">Capture checkpoint</button></div>
+      </header>
+      <section class="overview" aria-label="Repository summary">
+        <div class="hero-copy"><p class="eyebrow">repository timeline</p><h1>See what the agent changed, and why.</h1><p class="lede">One local SQLite record for code states, context, and the events that connect them.</p></div>
+        <div class="stats" id="stats"><div class="stat"><span>Files</span><strong>—</strong></div><div class="stat"><span>Events</span><strong>—</strong></div><div class="stat"><span>Checkpoints</span><strong>—</strong></div><div class="stat"><span>Sessions</span><strong>—</strong></div></div>
+      </section>
+      <section class="workspace">
+        <aside class="timeline-panel panel"><div class="panel-heading"><div><p class="eyebrow">ledger</p><h2>Timeline</h2></div><span id="event-count" class="count">0</span></div><div class="filters" role="group" aria-label="Timeline filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="prompt">Prompts</button><button class="filter" data-filter="file">Files</button><button class="filter" data-filter="checkpoint">Checkpoints</button></div><div id="timeline" class="timeline" aria-live="polite"></div></aside>
+        <article class="detail-panel panel"><div class="panel-heading"><div><p class="eyebrow">selected event</p><h2 id="detail-title">Choose an event</h2></div><span id="detail-kind" class="pill">—</span></div><div id="detail" class="detail empty"><div class="empty-icon">↗</div><p>Pick an event from the ledger.</p><small>Javelin will show its prompt, file change, tool data, or checkpoint.</small></div></article>
+      </section>
+      <footer><span>SQLite-backed local repository</span><span>Javelin V1 · no cloud required</span></footer>
+    </main>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

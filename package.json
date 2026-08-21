@@ -1,0 +1,21 @@
+{
+  "name": "javelin-v1",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "jv": "./src/cli.ts"
+  },
+  "scripts": {
+    "dev": "bun run src/cli.ts web",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "effect": "^3.22.1"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.0",
+    "typescript": "^7.0.2"
+  }
+}
