@@ -36,7 +36,7 @@ jv web
 
 ## Codex hooks
 
-`jv install-codex` writes project-local `.codex/hooks.json` entries for session start, prompt submit, tool use, stop, and session end. It also enables `codex_hooks = true` in `.codex/config.toml`. Javelin consumes one JSON object from stdin per hook and keeps hook work bounded.
+`jv install-codex` writes native matcher-group entries to project-local `.codex/hooks.json` for session start, prompt submit, tool use, stop, and session end. It also enables `codex_hooks = true` in `.codex/config.toml`. Reopen the Codex project and trust the hooks if Codex asks. Javelin consumes one JSON object from stdin per hook and keeps hook work bounded.
 
 Codex desktop/plugin support depends on the Codex build exposing project hooks. If hooks do not fire, `jv prompt`, `jv response`, and `jv capture` still exercise the complete local repository path.
 
