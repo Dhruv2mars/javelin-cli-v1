@@ -21,13 +21,14 @@
   "files": [
     "src",
     "public",
+    "bin",
     "README.md",
     "LICENSE",
     "package.json",
     "bun.lock"
   ],
   "bin": {
-    "jv": "./src/cli.ts"
+    "jv": "./bin/jv.mjs"
   },
   "scripts": {
     "dev": "bun run src/cli.ts web",
