@@ -1,15 +1,39 @@
 {
-  "name": "javelin-v1",
-  "version": "0.1.0",
-  "private": true,
+  "name": "javelin-cli-v1",
+  "version": "0.0.1",
+  "description": "Local SQLite repository timeline for agent-built code",
+  "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dhruv2mars/javelin-cli-v1.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Dhruv2mars/javelin-cli-v1/issues"
+  },
+  "homepage": "https://github.com/Dhruv2mars/javelin-cli-v1#readme",
+  "engines": {
+    "bun": ">=1.3.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "src",
+    "public",
+    "README.md",
+    "LICENSE",
+    "package.json",
+    "bun.lock"
+  ],
   "bin": {
     "jv": "./src/cli.ts"
   },
   "scripts": {
     "dev": "bun run src/cli.ts web",
     "test": "bun test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "release:tag": "node scripts/release-tag.mjs --print"
   },
   "dependencies": {
     "effect": "^3.22.1"
