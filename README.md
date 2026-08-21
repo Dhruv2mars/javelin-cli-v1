@@ -13,11 +13,10 @@ The database holds the code snapshots, agent context, and ordered events linking
 ## Run
 
 ```bash
-bun install
-bun run src/cli.ts init ./notes-app
+npm install -g javelin-cli-v1
+jv init ./notes-app
 cd notes-app
-bun run /absolute/path/to/javelin-v1/src/cli.ts install-codex
-bun run /absolute/path/to/javelin-v1/src/cli.ts web
+jv web
 ```
 
 Open `http://127.0.0.1:4242`.
@@ -36,7 +35,7 @@ jv web
 
 ## Codex hooks
 
-`jv install-codex` writes native matcher-group entries to project-local `.codex/hooks.json` for session start, prompt submit, tool use, stop, and session end. It also enables `codex_hooks = true` in `.codex/config.toml`. Reopen the Codex project and trust the hooks if Codex asks. Javelin consumes one JSON object from stdin per hook and keeps hook work bounded.
+`jv init` installs native matcher-group entries to project-local `.codex/hooks.json` automatically. It also enables `codex_hooks = true` in `.codex/config.toml`. Reopen the Codex project and trust the hooks if Codex asks. After that, prompts, tool calls, file changes, responses, and checkpoints enter SQLite automatically. No `jv prompt`, `jv response`, or `jv capture` commands needed. `jv install-codex` remains as an idempotent repair command.
 
 Codex desktop/plugin support depends on the Codex build exposing project hooks. If hooks do not fire, `jv prompt`, `jv response`, and `jv capture` still exercise the complete local repository path.
 
@@ -55,6 +54,13 @@ jv checkpoints [--json]
 jv restore <checkpoint-id>
 jv install-codex
 jv web [--port 4242]
+```
+
+## Release
+
+```bash
+npm pack --dry-run
+npm run release:tag
 ```
 
 ## License note

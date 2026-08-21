@@ -56,8 +56,10 @@ const main = async () => {
   if (command === "help" || command === "--help" || command === "-h") return usage()
   if (command === "init") {
     const repo = await run(initRepository(args[1] ?? process.cwd()))
+    const hooks = await installCodexHooks(repo)
     console.log(`Initialized Javelin repository: ${repo.root}`)
     console.log(`SQLite database: ${repo.dbPath}`)
+    console.log(`Automatic Codex capture: ${hooks.hooksPath}`)
     closeRepository(repo)
     return
   }
