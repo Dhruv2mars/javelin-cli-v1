@@ -15,6 +15,7 @@ import {
   recordResponse,
   recordHook,
   restoreCheckpoint,
+  installCodexHooks,
 } from "../src/domain"
 import type { Repo } from "../src/domain"
 
@@ -74,5 +75,14 @@ describe("Javelin repository", () => {
     const timeline = listTimeline(repo).reverse()
     expect(timeline.map(event => event.kind)).toContain("file.created")
     expect(timeline.findIndex(event => event.kind === "file.created")).toBeLessThan(timeline.findIndex(event => event.kind === "response"))
+  })
+
+  test("installs native Codex matcher-group hook shape", async () => {
+    const { repo, root } = await makeRepo()
+    const installed = await installCodexHooks(repo)
+    const settings = JSON.parse(await readFile(installed.hooksPath, "utf8")) as { hooks: Record<string, Array<{ matcher: string, hooks: Array<{ command: string }> }>> }
+    expect(settings.hooks.UserPromptSubmit[0].matcher).toBe("")
+    expect(settings.hooks.UserPromptSubmit[0].hooks[0].command).toContain(" hook")
+    expect((await readFile(join(root, ".codex", "config.toml"), "utf8"))).toContain("codex_hooks = true")
   })
 })

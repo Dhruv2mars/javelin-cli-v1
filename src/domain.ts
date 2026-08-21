@@ -521,7 +521,7 @@ export const installCodexHooks = async (repo: Repo) => {
   for (const event of events) {
     const existing = Array.isArray(hooks[event]) ? hooks[event] as Array<Record<string, unknown>> : []
     const kept = existing.filter(item => !JSON.stringify(item).includes("jv hook") && !JSON.stringify(item).includes("cli.ts' hook"))
-    hooks[event] = [...kept, { type: "command", command, timeout: 2 }]
+    hooks[event] = [...kept, { matcher: "", hooks: [{ type: "command", command, timeout: 2 }] }]
   }
   settings.hooks = hooks
   await writeFile(hooksPath, `${JSON.stringify(settings, null, 2)}\n`)
