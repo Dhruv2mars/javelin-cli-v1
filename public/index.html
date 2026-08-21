@@ -3,28 +3,90 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b0e14" />
+    <meta name="theme-color" content="#f1eee6" />
     <title>Javelin · repository timeline</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
+    <!--
+      THESIS: Every event leaves a precise, inspectable trail.
+      OWN-WORLD: Forensic evidence room. Warm paper, black ink, signal red, cobalt stamps.
+      STORY: Scan the connected sequence, then open one exhibit to inspect code and context.
+      FIRST VIEWPORT: The repository promise, evidence strip, chain-of-custody rail, and empty exhibit state are visible immediately.
+      FORM: A numbered timeline rail paired with a flat exhibit record, not a generic card dashboard.
+      IMPECCABLE SEED: 5746b50d
+    -->
     <a class="skip-link" href="#timeline">Skip to timeline</a>
     <main id="main-content" class="shell">
       <header class="topbar">
-        <div class="brand"><span class="mark">JV</span><span>Javelin</span><small>local repo</small></div>
-        <div class="top-actions"><span id="repo-path" class="muted">Loading repository…</span><button id="refresh" class="button ghost">Refresh</button><button id="capture" class="button primary">Capture checkpoint</button></div>
+        <a class="brand" href="#main-content" aria-label="Javelin home">
+          <span class="mark" aria-hidden="true">JV</span>
+          <span class="brand-copy"><strong>Javelin</strong><small>repository record</small></span>
+        </a>
+        <div class="topbar-right">
+          <div class="repo-location" title="Repository path">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="repo-label">local / live</span>
+            <span id="repo-path" class="repo-path">Loading repository…</span>
+          </div>
+          <div class="top-actions">
+            <button id="refresh" class="button ghost" type="button">Refresh ledger</button>
+            <button id="capture" class="button primary" type="button"><svg class="button-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" /></svg>Checkpoint now</button>
+          </div>
+        </div>
       </header>
-      <section class="overview" aria-label="Repository summary">
-        <div class="hero-copy"><p class="eyebrow">repository timeline</p><h1>See what the agent changed, and why.</h1><p class="lede">One local SQLite record for code states, context, and the events that connect them.</p></div>
-        <div class="stats" id="stats"><div class="stat"><span>Files</span><strong>—</strong></div><div class="stat"><span>Events</span><strong>—</strong></div><div class="stat"><span>Checkpoints</span><strong>—</strong></div><div class="stat"><span>Sessions</span><strong>—</strong></div></div>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Every change leaves a trace.</h1>
+          <p class="lede">Code, agent context, and the exact order between them. One local record you can inspect, compare, and restore.</p>
+          <div class="hero-note"><span class="note-mark" aria-hidden="true"></span><span>Live repository ledger</span><span class="note-divider" aria-hidden="true"></span><span>SQLite-backed</span></div>
+        </div>
+        <dl id="stats" class="stats" aria-label="Repository summary">
+          <div class="metric"><dt>Files</dt><dd>—</dd></div>
+          <div class="metric"><dt>Events</dt><dd>—</dd></div>
+          <div class="metric"><dt>Checkpoints</dt><dd>—</dd></div>
+          <div class="metric"><dt>Sessions</dt><dd>—</dd></div>
+        </dl>
       </section>
-      <section class="workspace">
-        <aside class="timeline-panel panel"><div class="panel-heading"><div><p class="eyebrow">ledger</p><h2>Timeline</h2></div><span id="event-count" class="count">0</span></div><div class="filters" role="group" aria-label="Timeline filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="prompt">Prompts</button><button class="filter" data-filter="file">Files</button><button class="filter" data-filter="checkpoint">Checkpoints</button></div><div id="timeline" class="timeline" aria-live="polite"></div></aside>
-        <article class="detail-panel panel"><div class="panel-heading"><div><p class="eyebrow">selected event</p><h2 id="detail-title">Choose an event</h2></div><span id="detail-kind" class="pill">—</span></div><div id="detail" class="detail empty"><div class="empty-icon">↗</div><p>Pick an event from the ledger.</p><small>Javelin will show its prompt, file change, tool data, or checkpoint.</small></div></article>
+
+      <section class="workspace" aria-label="Repository evidence workspace">
+        <section class="timeline-panel panel" aria-labelledby="timeline-heading">
+          <header class="panel-heading">
+            <div class="panel-title"><h2 id="timeline-heading">Timeline</h2><span class="section-tag">sequence</span></div>
+            <span id="event-count" class="count">0 events</span>
+          </header>
+          <div class="filters" role="group" aria-label="Timeline filters">
+            <button class="filter active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter" type="button" data-filter="prompt" aria-pressed="false">Prompts</button>
+            <button class="filter" type="button" data-filter="file" aria-pressed="false">Files</button>
+            <button class="filter" type="button" data-filter="checkpoint" aria-pressed="false">Checkpoints</button>
+          </div>
+          <div class="timeline-frame">
+            <div class="timeline-spine" aria-hidden="true"></div>
+            <div id="timeline" class="timeline" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="detail-panel panel" aria-labelledby="detail-title">
+          <header class="panel-heading">
+            <div class="panel-title"><h2 id="detail-title">Choose an event</h2><span class="section-tag">evidence</span></div>
+            <span id="detail-kind" class="pill">—</span>
+          </header>
+          <div id="detail" class="detail empty">
+            <div class="empty-state">
+              <span class="empty-flag">Awaiting selection</span>
+              <span class="empty-marker" aria-hidden="true"><span></span></span>
+              <p>Choose an event to inspect its code and context.</p>
+              <small>Javelin keeps prompt, tool trace, file state, and checkpoint in one sequence.</small>
+            </div>
+          </div>
+        </section>
       </section>
-      <footer><span>SQLite-backed local repository</span><span>Javelin V1 · no cloud required</span></footer>
+
+      <footer><span>Local repository · no cloud required</span><span>Javelin V1 / evidence view</span></footer>
     </main>
-    <div id="toast" class="toast" role="status"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="/app.js" type="module"></script>
   </body>
 </html>
