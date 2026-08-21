@@ -23,8 +23,9 @@ const textResponse = (data: string, type: string) => new Response(data, { header
 const html = async (repo: Repo) => readFile(join(import.meta.dir, "../public/index.html"), "utf8")
 
 const textContent = (content: Buffer) => {
-  const text = content.toString("utf8")
-  const binary = text.includes("\uFFFD") || content.subarray(0, 2048).includes(0)
+  const bytes = Buffer.from(content)
+  const text = bytes.toString("utf8")
+  const binary = text.includes("\uFFFD") || bytes.subarray(0, 2048).includes(0)
   return { binary, text: binary ? null : text }
 }
 

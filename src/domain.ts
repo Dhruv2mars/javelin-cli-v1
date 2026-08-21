@@ -461,8 +461,8 @@ export const getFileChange = (repo: Repo, sequence: number) => {
     path: event.path,
     beforeHash: previous?.hash ?? null,
     afterHash: current?.hash ?? null,
-    before: previous?.content.toString("utf8") ?? "",
-    after: current?.content.toString("utf8") ?? "",
+    before: previous ? Buffer.from(previous.content).toString("utf8") : "",
+    after: current ? Buffer.from(current.content).toString("utf8") : "",
     deleted: !current,
   }
 }
