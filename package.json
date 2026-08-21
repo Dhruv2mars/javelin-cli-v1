@@ -28,7 +28,7 @@
     "bun.lock"
   ],
   "bin": {
-    "jv": "./bin/jv.mjs"
+    "jv": "bin/jv.mjs"
   },
   "scripts": {
     "dev": "bun run src/cli.ts web",
