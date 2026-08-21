@@ -71,4 +71,11 @@ jobs:
           node-version: 22
           registry-url: https://registry.npmjs.org
       - name: Publish with npm trusted publishing
-        run: npm publish --provenance --access public
+        run: |
+          local_version="$(node -p "require('./package.json').version")"
+          remote_version="$(npm view "$(node -p "require('./package.json').name")" version 2>/dev/null || true)"
+          if [ "$remote_version" = "$local_version" ]; then
+            echo "Already published: $remote_version"
+            exit 0
+          fi
+          npm publish --provenance --access public
